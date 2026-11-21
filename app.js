@@ -2752,10 +2752,122 @@ document.addEventListener("DOMContentLoaded", () => {
   initWaveRibbon();
   initMae3DAvatarInteraction();
 
-  // Default Demo + 7-Theme Dashboard + Mae Greeting + Check Owner Cookie
+  // Default Demo + 7-Theme Dashboard + Agent-Reach Live GitHub + Mae Greeting + Check Owner Cookie
   switchLiveDemo("bground");
   populateDashCategoryFilter();
   renderDashboard();
+  loadReachGithub();
   checkOwnerSession();
   appendMaeMessage("assistant", "Hi! I'm Mae. I'm happy to help you explore Mark's website.");
 });
+
+// ============================================================================
+// 9. AGENT-REACH LIVE INTELLIGENCE HUB (GitHub Pulse + Radar + Clean Reader)
+// ============================================================================
+let reachRadarLoaded = false;
+
+function switchReachTab(tab) {
+  ["github", "radar", "read"].forEach((k) => {
+    document.getElementById(`reach-tab-${k}`)?.classList.toggle("active", k === tab);
+    document.getElementById(`reach-pane-${k}`)?.classList.toggle("hidden", k !== tab);
+  });
+  if (tab === "radar" && !reachRadarLoaded) {
+    reachRadarLoaded = true;
+    loadReachRadar("ai");
+  }
+}
+
+async function loadReachGithub() {
+  const grid = document.getElementById("reach-github-grid");
+  if (!grid) return;
+  if (window.location.protocol === "file:") {
+    grid.innerHTML = `<div class="firm-card p-5 text-xs text-[#5a5f69]">Live GitHub telemetry loads on the deployed Vercel domain (<code class="font-mono-code">/api/reach?mode=github</code>).</div>`;
+    return;
+  }
+  try {
+    const res = await fetch("/api/reach?mode=github");
+    const data = await res.json();
+    if (!res.ok || !data.ok || !Array.isArray(data.items)) throw new Error("fail");
+    grid.innerHTML = data.items
+      .slice(0, 9)
+      .map(
+        (r) => `
+        <a href="${safeUrl(r.url)}" target="_blank" rel="noopener noreferrer" class="firm-card p-4 block hover:border-[#111215] transition-colors space-y-2">
+          <div class="flex items-center justify-between gap-2 text-[11px] font-mono-code text-[#5a5f69]">
+            <span class="px-2 py-0.5 rounded-full bg-[#f1f3f6] text-[#111215]">${escapeHtml(r.language)}</span>
+            <span>Updated ${escapeHtml(r.updated)}</span>
+          </div>
+          <div class="font-display font-bold text-sm text-[#111215] truncate">${escapeHtml(r.name)}</div>
+          <p class="text-xs text-[#5a5f69] line-clamp-2">${escapeHtml(r.description)}</p>
+        </a>`
+      )
+      .join("");
+  } catch {
+    grid.innerHTML = `<div class="firm-card p-5 text-xs text-[#5a5f69]">Could not load live GitHub feed right now. Visit <a href="https://github.com/whodakingofhell" target="_blank" rel="noopener noreferrer" class="text-[#1a73e8] underline">github.com/whodakingofhell</a> directly.</div>`;
+  }
+}
+
+async function loadReachRadar(topic = "ai") {
+  const list = document.getElementById("reach-radar-list");
+  if (!list) return;
+  list.innerHTML = `<div class="firm-card p-5 text-xs text-[#5a5f69]">Fetching live Hacker News &amp; Dev.to stories (${escapeHtml(topic)})...</div>`;
+  if (window.location.protocol === "file:") {
+    list.innerHTML = `<div class="firm-card p-5 text-xs text-[#5a5f69]">Live AI &amp; Dev Radar runs via <code class="font-mono-code">/api/reach?mode=radar</code> on Vercel.</div>`;
+    return;
+  }
+  try {
+    const res = await fetch(`/api/reach?mode=radar&topic=${encodeURIComponent(topic)}`);
+    const data = await res.json();
+    if (!res.ok || !data.ok || !Array.isArray(data.items)) throw new Error("fail");
+    list.innerHTML = data.items
+      .map(
+        (it) => `
+        <a href="${safeUrl(it.url)}" target="_blank" rel="noopener noreferrer" class="firm-card p-4 block hover:border-[#111215] transition-colors space-y-1.5">
+          <div class="flex items-center justify-between text-[11px] font-mono-code">
+            <span class="px-2 py-0.5 rounded-full bg-[#e6f4ea] text-[#137333] font-semibold">${escapeHtml(it.source)}</span>
+            <span class="text-[#767c89]">${escapeHtml(it.date)}</span>
+          </div>
+          <div class="font-display font-bold text-sm text-[#111215] leading-snug">${escapeHtml(it.title)}</div>
+          <div class="text-[11px] text-[#5a5f69]">${escapeHtml(it.meta)}</div>
+        </a>`
+      )
+      .join("");
+  } catch {
+    list.innerHTML = `<div class="firm-card p-5 text-xs text-[#5a5f69]">Live radar temporarily unreachable. Try again shortly.</div>`;
+  }
+}
+
+async function runReachReader() {
+  const inp = document.getElementById("reach-read-url");
+  const out = document.getElementById("reach-read-output");
+  if (!inp || !out) return;
+  const target = inp.value.trim();
+  if (!target.startsWith("http://") && !target.startsWith("https://")) {
+    showToast("Enter a valid public https:// URL");
+    return;
+  }
+  out.classList.remove("hidden");
+  out.innerHTML = `<div class="font-mono-code text-[#5a5f69]">Running SSRF check &amp; extracting clean readable text from ${escapeHtml(target)}...</div>`;
+  try {
+    const res = await fetch(`/api/reach?mode=read&url=${encodeURIComponent(target)}`);
+    const data = await res.json();
+    if (!res.ok || !data.ok) {
+      out.innerHTML = `<div class="text-[#b91c1c] font-medium">Blocked or unreadable: ${escapeHtml(data.error || "Unavailable")}</div>`;
+      return;
+    }
+    const slopBadge = data.slopHits.length === 0
+      ? `<span class="px-2 py-0.5 rounded-full bg-[#e6f4ea] text-[#137333] font-semibold">0 AI Slop</span>`
+      : `<span class="px-2 py-0.5 rounded-full bg-[#fef2f2] text-[#b91c1c] font-semibold">${data.slopHits.length} AI Slop (${escapeHtml(data.slopHits.join(", "))})</span>`;
+    out.innerHTML = `
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#dcdfe6]">
+        <strong class="font-display text-sm text-[#111215]">${escapeHtml(data.title)}</strong>
+        <div class="flex flex-wrap items-center gap-2 font-mono-code text-[11px]">
+          <span>${data.wordCount} words • ${data.readMinutes} min read</span>
+          ${slopBadge}
+        </div>
+      </div>
+      <pre class="whitespace-pre-wrap font-sans text-xs text-[#2b303a] leading-relaxed max-h-[280px] overflow-y-auto thin-scroll">${escapeHtml(data.excerpt)}</pre>`;
+  } catch {
+    out.innerHTML = `<div class="text-[#5a5f69]">Clean Web Reader runs live on the deployed Vercel domain (<code class="font-mono-code">/api/reach?mode=read</code>).</div>`;
+  }
+}
