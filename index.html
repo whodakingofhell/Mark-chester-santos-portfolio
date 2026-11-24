@@ -94,8 +94,8 @@
         <a href="#work" class="nav-link">Projects</a>
         <a href="#analytics-dashboard" class="nav-link">Data Studio</a>
         <a href="#website-checker" class="nav-link">Site Checker</a>
-        <a href="#agent-reach-hub" class="nav-link">Reach Hub</a>
-        <a href="#transformer-rl-lab" class="nav-link">AI &amp; RL Lab</a>
+        <a href="#agent-reach-hub" class="nav-link">GitHub Live</a>
+        <a href="#experience" class="nav-link">Experience</a>
       </nav>
 
       <div class="flex items-center gap-2">
@@ -686,65 +686,6 @@
     </section>
 
     <!-- ====================================================================
-         6C. TRANSFORMER SELF-ATTENTION & REINFORCEMENT LEARNING LAB
-         "Attention Is All You Need" (QK^T / sqrt(d_k)) + Live UCB1 RL Policy
-         ==================================================================== -->
-    <section id="transformer-rl-lab" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-[#e6e8ed]">
-      <div class="max-w-3xl mb-8">
-        <span class="text-xs font-mono-code uppercase tracking-widest text-[#767c89]">Transformer Attention + Online RL</span>
-        <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-[-0.035em] text-[#111215] mt-2">
-          Live Self-Attention Visualizer &amp; Reinforcement Learning Policy
-        </h2>
-        <p class="text-sm text-[#5a5f69] mt-2 leading-relaxed">
-          Reads all words simultaneously via scaled dot-product self-attention (<code class="font-mono-code text-[#111215]">softmax(QKᵀ / √dₖ)V</code>) to map which terms matter to each other, paired with an online UCB1 reinforcement learning policy that adapts from real reward signals.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <!-- Left: Interactive Self-Attention Matrix (7 Cols) -->
-        <div class="lg:col-span-7 firm-card p-5 sm:p-6 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs font-mono-code uppercase tracking-wider text-[#5a5f69]">Self-Attention Matrix (All Words Read At Once)</span>
-            <span class="text-[11px] font-mono-code text-[#137333]">dₖ = 12 • Pure Browser JS</span>
-          </div>
-
-          <div class="flex flex-col sm:flex-row gap-2">
-            <input id="attn-input" type="text" value="Build remote AI automation pipeline with n8n Python webhooks and Next.js security" class="flex-1 px-3.5 py-2 rounded-xl border border-[#dcdfe6] text-xs" onkeydown="if(event.key==='Enter') runAttentionVisualizer()" />
-            <button type="button" onclick="runAttentionVisualizer()" class="btn-dark px-4 py-2 text-xs shrink-0">Compute Attention</button>
-          </div>
-
-          <div class="flex flex-wrap gap-1.5 text-[11px]">
-            <button type="button" onclick="setAttentionPreset('Build remote AI automation pipeline with n8n Python webhooks and Next.js security')" class="px-2.5 py-1 rounded-full bg-[#f1f3f6] hover:bg-[#e4e7ec]">AI Automation</button>
-            <button type="button" onclick="setAttentionPreset('Remote IT technical support representative troubleshooting SQL AnyDesk and Walmart escalations')" class="px-2.5 py-1 rounded-full bg-[#f1f3f6] hover:bg-[#e4e7ec]">IT Support</button>
-            <button type="button" onclick="setAttentionPreset('BGround browser WASM background cutout studio canvas shadow export WEBP')" class="px-2.5 py-1 rounded-full bg-[#f1f3f6] hover:bg-[#e4e7ec]">BGround Vision</button>
-            <button type="button" onclick="setAttentionPreset('Java 17 MySQL inventory backend with JUnit Mockito tests and row locking')" class="px-2.5 py-1 rounded-full bg-[#f1f3f6] hover:bg-[#e4e7ec]">Java Backend</button>
-          </div>
-
-          <div id="attn-matrix-wrap" class="overflow-x-auto pb-1"></div>
-          <div id="attn-track-scores" class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-[#e6e8ed]"></div>
-        </div>
-
-        <!-- Right: Online RL Policy & Reward Curve (5 Cols) -->
-        <div class="lg:col-span-5 firm-card p-5 sm:p-6 space-y-4">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-mono-code uppercase tracking-wider text-[#5a5f69]">Online RL Policy (UCB1)</span>
-            <button type="button" onclick="handleRlReset()" class="text-[11px] font-semibold text-[#5a5f69] hover:text-[#111215]">Reset Policy</button>
-          </div>
-
-          <div id="rl-kpi-row" class="grid grid-cols-2 gap-2.5"></div>
-          <div id="rl-reward-curve" class="p-3 rounded-xl bg-[#f7f8fa] border border-[#e6e8ed]"></div>
-          <div id="rl-arms-list" class="space-y-2"></div>
-
-          <div class="flex flex-wrap gap-2 pt-2 border-t border-[#e6e8ed]">
-            <button type="button" onclick="trainTopAttentionArm(1.0)" class="btn-dark flex-1 py-2 text-xs">👍 Reinforce Top Match (+1.0)</button>
-            <button type="button" onclick="trainTopAttentionArm(-0.5)" class="btn-soft px-3.5 py-2 text-xs">👎 Penalize (-0.5)</button>
-          </div>
-          <p id="rl-last-action" class="text-[11px] font-mono-code text-[#5a5f69]"></p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
          7. PRIVATE OWNER-ONLY CAREER VAULT (100% HIDDEN FROM PUBLIC VISITORS!)
          Unlocked ONLY via Ctrl+Shift+M + Server-Verified Passcode (/api/owner-auth)
          ==================================================================== -->
@@ -1239,8 +1180,7 @@
     </div>
   </div>
 
-  <script src="attention-rl-engine.js?v=20261124a"></script>
-  <script src="pdf-export.js?v=20261124a"></script>
-  <script src="app.js?v=20261124a"></script>
+  <script src="pdf-export.js?v=20261124b"></script>
+  <script src="app.js?v=20261124b"></script>
 </body>
 </html>
