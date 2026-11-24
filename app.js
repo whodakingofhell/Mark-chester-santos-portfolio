@@ -1616,7 +1616,14 @@ function applyCustomJobDescription() {
 }
 
 function detectTrackIndexForJob(job) {
-  const hay = `${job.title} ${job.description} ${(job.tags || []).join(" ")}`.toLowerCase();
+  const text = `${job.title} ${job.description} ${(job.tags || []).join(" ")}`;
+  if (typeof window.AttentionRlEngine !== "undefined") {
+    const attn = window.AttentionRlEngine.computeSelfAttention(text);
+    const bestId = attn.trackScores[0]?.id;
+    const idx = RESUME_VARIANTS.findIndex((v) => v.id === bestId);
+    if (idx >= 0) return idx;
+  }
+  const hay = text.toLowerCase();
   if (/(java|junit|mockito|hikaricp|mysql|backend engineer|spring|jdbc)/.test(hay) && !/(n8n|make\.com|zapier|prompt engineer)/.test(hay)) return 4;
   if (/(technical support|it support|helpdesk|service desk|tier 1|tier 2|customer service|support representative|anydesk|teamviewer)/.test(hay)) return 2;
   if (/(prompt engineer|llm evaluation|ai operations|ai content|comfyui|stable diffusion|elevenlabs)/.test(hay)) return 1;
@@ -2230,6 +2237,10 @@ function downloadResumePdf() {
   const compSlug = getSafeFileSlug(STATE.lastResumeModel.company);
   const filename = `Mark_Chester_Santos_Resume_${roleSlug}_${compSlug}.pdf`;
   triggerBlobDownload(bytes, filename, "application/pdf");
+  if (typeof window.AttentionRlEngine !== "undefined") {
+    window.AttentionRlEngine.recordRlReward(STATE.lastResumeModel.trackId, 1.0, "resume PDF download");
+    renderRlPolicyPanel();
+  }
   showToast(`Downloaded clean ${pageCount}-page ATS PDF (${filename})`);
 }
 
@@ -2498,9 +2509,27 @@ function appendMaeMessage(role, text) {
   if (!box) return;
   const d = document.createElement("div");
   d.className = role === "user" ? "mae-msg-user" : "mae-msg-bot";
-  d.textContent = text;
+  const span = document.createElement("div");
+  span.textContent = text;
+  d.appendChild(span);
+
+  if (role === "assistant" && STATE.maeHistory.length > 0) {
+    const fb = document.createElement("div");
+    fb.className = "flex items-center gap-2 mt-1.5 pt-1 border-t border-[#e6e8ed] text-[10px] text-[#767c89]";
+    fb.innerHTML = `<span>Helpful?</span><button type="button" onclick="rateMaeReply(this, 1.0)" class="hover:text-[#137333] font-semibold">👍 Yes</button><button type="button" onclick="rateMaeReply(this, -0.5)" class="hover:text-[#b91c1c] font-semibold">👎 Improve</button>`;
+    d.appendChild(fb);
+  }
   box.appendChild(d);
   box.scrollTop = box.scrollHeight;
+}
+
+function rateMaeReply(btn, reward) {
+  if (typeof window.AttentionRlEngine !== "undefined") {
+    window.AttentionRlEngine.recordRlReward("mae_assistant", reward, reward > 0 ? "Mae helpful" : "Mae needs improvement");
+    renderRlPolicyPanel();
+  }
+  const parent = btn.parentElement;
+  if (parent) parent.textContent = reward > 0 ? "RL Reward +1.0 recorded ✓" : "RL Penalty -0.5 recorded — noted";
 }
 
 function maeQuickPrompt(text) {
@@ -2752,11 +2781,13 @@ document.addEventListener("DOMContentLoaded", () => {
   initWaveRibbon();
   initMae3DAvatarInteraction();
 
-  // Default Demo + 7-Theme Dashboard + Agent-Reach Live GitHub + Mae Greeting + Check Owner Cookie
+  // Default Demo + 7-Theme Dashboard + Agent-Reach Live GitHub + Transformer/RL Lab + Mae Greeting + Check Owner Cookie
   switchLiveDemo("bground");
   populateDashCategoryFilter();
   renderDashboard();
   loadReachGithub();
+  runAttentionVisualizer();
+  renderRlPolicyPanel();
   checkOwnerSession();
   appendMaeMessage("assistant", "Hi! I'm Mae. I'm happy to help you explore Mark's website.");
 });
@@ -2870,4 +2901,150 @@ async function runReachReader() {
   } catch {
     out.innerHTML = `<div class="text-[#5a5f69]">Clean Web Reader runs live on the deployed Vercel domain (<code class="font-mono-code">/api/reach?mode=read</code>).</div>`;
   }
+}
+
+
+// ============================================================================
+// 10. TRANSFORMER SELF-ATTENTION VISUALIZER & ONLINE RL POLICY UI
+// ============================================================================
+let lastTopAttentionTrackId = "ai_automation";
+
+function setAttentionPreset(text) {
+  const inp = document.getElementById("attn-input");
+  if (inp) inp.value = text;
+  runAttentionVisualizer();
+}
+
+function runAttentionVisualizer() {
+  const inp = document.getElementById("attn-input");
+  const wrap = document.getElementById("attn-matrix-wrap");
+  const tracksEl = document.getElementById("attn-track-scores");
+  if (!inp || !wrap || typeof window.AttentionRlEngine === "undefined") return;
+
+  const res = window.AttentionRlEngine.computeSelfAttention(inp.value);
+  if (!res.tokens.length) {
+    wrap.innerHTML = `<div class="text-xs text-[#5a5f69]">Enter at least 2 words to compute self-attention weights.</div>`;
+    return;
+  }
+
+  lastTopAttentionTrackId = res.trackScores[0]?.id || "ai_automation";
+
+  // Build interactive N x N Attention Heatmap Table
+  const headCells = res.tokens
+    .map((t) => `<th class="px-1.5 py-1 text-[10px] font-mono-code font-semibold text-[#5a5f69] text-center">${escapeHtml(t.slice(0, 9))}</th>`)
+    .join("");
+
+  const rowsHtml = res.tokens
+    .map((rowTok, i) => {
+      const cells = res.matrix[i]
+        .map((w, j) => {
+          const pct = Math.round(w * 100);
+          const alpha = Math.min(0.92, Math.max(0.06, w * 2.6)).toFixed(2);
+          const txtColor = w * 2.6 > 0.52 ? "#ffffff" : "#111215";
+          return `<td title="${escapeHtml(rowTok)} -> ${escapeHtml(res.tokens[j])}: ${pct}%" class="px-1.5 py-1 text-[10px] font-mono-code text-center rounded" style="background:rgba(26,115,232,${alpha});color:${txtColor};">${pct}%</td>`;
+        })
+        .join("");
+      return `<tr><th class="pr-2 py-1 text-[10px] font-mono-code font-semibold text-[#111215] text-right whitespace-nowrap">${escapeHtml(rowTok.slice(0, 11))}</th>${cells}</tr>`;
+    })
+    .join("");
+
+  wrap.innerHTML = `
+    <table class="border-separate border-spacing-1 text-[10px]" aria-label="Self-Attention Weight Matrix">
+      <thead><tr><th></th>${headCells}</tr></thead>
+      <tbody>${rowsHtml}</tbody>
+    </table>
+    <div class="mt-2 flex flex-wrap gap-1.5 text-[10px] font-mono-code text-[#5a5f69]">
+      <span>Activated Concept Axes:</span>
+      ${res.topAxes.map((a) => `<span class="px-2 py-0.5 rounded-full bg-[#f1f3f6] text-[#111215]">${escapeHtml(a.name)}</span>`).join("")}
+    </div>`;
+
+  if (tracksEl) {
+    tracksEl.innerHTML = res.trackScores
+      .slice(0, 4)
+      .map(
+        (tr, idx) => `
+        <div class="p-2.5 rounded-xl border ${idx === 0 ? "border-[#1a73e8]/50 bg-[#eef5ff]" : "border-[#e6e8ed] bg-[#f7f8fa]"} flex items-center justify-between gap-2 text-xs">
+          <span class="font-medium text-[#111215] truncate">${escapeHtml(tr.label)}</span>
+          <span class="font-mono-code font-bold ${idx === 0 ? "text-[#1a73e8]" : "text-[#5a5f69]"}">${tr.score}%</span>
+        </div>`
+      )
+      .join("");
+  }
+}
+
+function renderRlPolicyPanel() {
+  if (typeof window.AttentionRlEngine === "undefined") return;
+  const policy = window.AttentionRlEngine.loadRlPolicy();
+  const ranked = window.AttentionRlEngine.rankArmsByUcb1(policy);
+
+  const kpiEl = document.getElementById("rl-kpi-row");
+  if (kpiEl) {
+    kpiEl.innerHTML = `
+      <div class="p-3 rounded-xl bg-[#f7f8fa] border border-[#e6e8ed]">
+        <div class="text-[10px] font-mono-code uppercase text-[#767c89]">Training Episodes</div>
+        <div class="font-display font-bold text-lg text-[#111215]">${policy.totalEpisodes}</div>
+      </div>
+      <div class="p-3 rounded-xl bg-[#f7f8fa] border border-[#e6e8ed]">
+        <div class="text-[10px] font-mono-code uppercase text-[#767c89]">Cumulative Reward</div>
+        <div class="font-display font-bold text-lg text-[#137333]">${policy.cumulativeReward >= 0 ? "+" : ""}${policy.cumulativeReward.toFixed(1)}</div>
+      </div>`;
+  }
+
+  // Responsive SVG Reward Curve
+  const curveEl = document.getElementById("rl-reward-curve");
+  if (curveEl) {
+    const pts = policy.rewardCurve && policy.rewardCurve.length > 1 ? policy.rewardCurve : [0, 0.5];
+    const minY = Math.min(0, ...pts);
+    const maxY = Math.max(1, ...pts);
+    const span = Math.max(0.5, maxY - minY);
+    const coords = pts.map((v, idx) => {
+      const x = 10 + (idx / Math.max(1, pts.length - 1)) * 260;
+      const y = 52 - ((v - minY) / span) * 42;
+      return `${x.toFixed(1)},${y.toFixed(1)}`;
+    });
+    curveEl.innerHTML = `
+      <div class="flex items-center justify-between text-[10px] font-mono-code text-[#767c89] mb-1">
+        <span>Episode Reward Trajectory</span><span>UCB1 Exploration c=0.45</span>
+      </div>
+      <svg viewBox="0 0 280 60" class="w-full h-14" role="img" aria-label="RL cumulative reward curve">
+        <polyline fill="none" stroke="#1a73e8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="${coords.join(" ")}" />
+      </svg>`;
+  }
+
+  const armsEl = document.getElementById("rl-arms-list");
+  if (armsEl) {
+    armsEl.innerHTML = ranked
+      .slice(0, 5)
+      .map((a, idx) => {
+        const pct = Math.max(8, Math.min(100, Math.round(((a.ucbScore + 0.5) / 2.2) * 100)));
+        return `
+          <div class="space-y-1">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="font-medium text-[#111215]">${idx === 0 ? "★ " : ""}${escapeHtml(a.label)}</span>
+              <span class="font-mono-code text-[#5a5f69]">Q=${a.meanReward.toFixed(2)} • UCB=${a.ucbScore.toFixed(2)} (n=${a.pulls})</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-[#eef0f4] overflow-hidden">
+              <div class="h-full rounded-full ${idx === 0 ? "bg-[#137333]" : "bg-[#1a73e8]"}" style="width:${pct}%"></div>
+            </div>
+          </div>`;
+      })
+      .join("");
+  }
+
+  const lastEl = document.getElementById("rl-last-action");
+  if (lastEl) lastEl.textContent = `Last update: ${policy.lastAction || "Ready"}`;
+}
+
+function trainTopAttentionArm(reward) {
+  if (typeof window.AttentionRlEngine === "undefined") return;
+  window.AttentionRlEngine.recordRlReward(lastTopAttentionTrackId, reward, reward > 0 ? "user reinforced" : "user penalized");
+  renderRlPolicyPanel();
+  showToast(`RL policy updated (${reward >= 0 ? "+" : ""}${reward.toFixed(1)} on ${lastTopAttentionTrackId})`);
+}
+
+function handleRlReset() {
+  if (typeof window.AttentionRlEngine === "undefined") return;
+  window.AttentionRlEngine.resetRlPolicy();
+  renderRlPolicyPanel();
+  showToast("RL policy reset to baseline priors");
 }

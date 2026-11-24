@@ -1,0 +1,19 @@
+name: Weekly Security, Attention-RL & Anti-Slop QA Guard
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 2 * * 0" # Every Sunday 10:00 AM PHT
+  workflow_dispatch:
+
+jobs:
+  qa-security-suite:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run Automated QA, SSRF, PDF & Self-Attention Tests
+        run: node tests/qa-guard.js
