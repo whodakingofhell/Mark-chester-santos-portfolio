@@ -45,7 +45,7 @@ Facts about Mark Chester R. Santos:
 - Education: BS in Information Technology, South Mansfield College (2017–2023)
 - Certifications: Python Programming (Wesleyan / Coursera), Security Awareness Training (ISC2)
 - Experience: Customer Service Representative at IBEX Global (Walmart US, Oct 2025 – Jun 2026); Travel Associate at IGT Solutions (Mar 2025 – Sep 2025)
-- Shipped Apps & GitHub Tools (12):
+- Shipped Apps & GitHub Tools (11):
   1. BGround (bground.vercel.app) — 0-credit browser-local AI background remover & social reel studio
   2. Philippine Skyland (philippine-skyland.vercel.app) — Next.js 16 + Prisma + PostgreSQL 16 real estate SaaS
   3. Sonata / Microsoft Setup Form (microsoft-setup-form1.vercel.app) — Next.js 15 + React 19 booking & webhook pipeline
@@ -53,11 +53,10 @@ Facts about Mark Chester R. Santos:
   5. SMC Inventory System — Java 17 + MySQL 8.0 POS (47 files, 10,400+ LOC, 100+ tests)
   6. PAIOS — TypeScript Personal AI Operating System
   7. system-intel-scanner — Python scanner for GitHub, StackOverflow, YouTube & browser intel
-  8. youtube-transcript-pro — Python 5-layer YouTube transcript extractor
-  9. dashboard-extras — Python monitoring & voice control endpoints
-  10. hermes-restore-point — PowerShell workspace snapshot & restore skill
-  11. critical-skill-evaluator — Skill QA evaluator against real error logs
-  12. Mark-chester-santos-portfolio — This portfolio site with live demos, 7-theme data studio, website checker & walkthrough`;
+  8. dashboard-extras — Python monitoring & voice control endpoints
+  9. hermes-restore-point — PowerShell workspace snapshot & restore skill
+  10. critical-skill-evaluator — Skill QA evaluator against real error logs
+  11. Mark-chester-santos-portfolio — This portfolio site with live demos, 7-theme data studio, website checker & walkthrough`;
 }
 
 function getClientIp(req) {
@@ -87,7 +86,7 @@ function buildFallbackReply(message) {
   }
 
   if (/(bground|background|skyland|sonata|project|demo|github|repo|paios|scanner|transcript|inventory)/.test(q)) {
-    return "Mark has 12 useful projects showcased here, including BGround (bground.vercel.app), Philippine Skyland, Sonata, PAIOS, system-intel-scanner, youtube-transcript-pro, and his Java 17 POS. Scroll to Projects or Live Demos to try them!";
+    return "Mark has 11 useful projects showcased here, including BGround (bground.vercel.app), Philippine Skyland, Sonata, PAIOS, system-intel-scanner, and his Java 17 POS. Scroll to Projects or Live Demos to try them!";
   }
 
   if (/(dashboard|chart|csv|data|analyst|theme)/.test(q)) {
