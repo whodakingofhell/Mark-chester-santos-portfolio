@@ -47,11 +47,11 @@ const CASE_STUDIES = {
     metrics: [
       "3-attempt webhook retry eliminates dropped fulfillment alerts",
       "Automated deduplication and Cloudflare Turnstile bot filtering",
-      "Live deployed at microsoft-setup-form1.vercel.app"
+      "Source code published on GitHub (Next.js 15 + React 19 + Zod + Supabase)"
     ],
     stack: ["Next.js 15", "React 19", "TypeScript", "Tailwind CSS 4", "Zod", "Supabase", "Resend", "Sentry"],
     github: "https://github.com/whodakingofhell/MarkChesterSantosSoftwareDeveloperAutomationEngineer1",
-    live: "https://microsoft-setup-form1.vercel.app"
+    live: "https://github.com/whodakingofhell/MarkChesterSantosSoftwareDeveloperAutomationEngineer1"
   },
   appointment: {
     badge: "Serverless API • Remote PC Support",
@@ -77,7 +77,7 @@ const CASE_STUDIES = {
       "$0/month free-tier orchestration across Gemini, Supabase, Vercel, and GitHub Actions",
       "5-layer YouTube transcript fallback chain for reliable research ingestion"
     ],
-    stack: ["TypeScript", "Python", "n8n", "PowerShell", "Obsidian", "Agent-Reach"],
+    stack: ["TypeScript", "Python", "n8n", "PowerShell", "Obsidian", "REST APIs"],
     github: "https://github.com/whodakingofhell/PAIOS",
     live: "https://github.com/whodakingofhell"
   },
@@ -123,7 +123,7 @@ const WAVE_TOOLS = [
   { name: "Web Security", abbr: "SEC", desc: "HSTS, strict CSP, timing-safe HMAC auth, SSRF IP blocking, BCrypt, and Turnstile." },
   { name: "Vercel Edge", abbr: "VC", desc: "Production deployments and Node.js serverless functions with hardened security headers." },
   { name: "PowerShell", abbr: "PS", desc: "Built hermes-restore-point snapshots and automated Windows workflow launchers." },
-  { name: "Agent-Reach", abbr: "AR", desc: "Zero-API-fee web discovery across GitHub and public documentation." }
+  { name: "Web & API Tooling", abbr: "API", desc: "Zero-fee public GitHub telemetry, webhook integrations, and URL inspection." }
 ];
 
 const NO_AI_SLOP_PATTERNS = [
@@ -565,12 +565,12 @@ function renderSonataPreview(stage) {
   stage.innerHTML = `
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
       <div class="lg:col-span-6 space-y-3">
-        <span class="text-xs font-mono-code text-[#34d399]">microsoft-setup-form1.vercel.app • Next.js 15 + React 19</span>
+        <span class="text-xs font-mono-code text-[#34d399]">GitHub Repo • Next.js 15 + React 19</span>
         <h3 class="font-display font-bold text-xl text-white">Sonata Booking &amp; 3-Attempt Webhook Retry Flow</h3>
         <p class="text-xs text-[#9aa0ad] leading-relaxed">Test how incoming support/activation submissions pass Zod schema checks, deduplication, Turnstile anti-bot validation, Discord webhook retries, and Resend email confirmations.</p>
         <div class="flex flex-wrap gap-2 pt-2">
           <button type="button" onclick="simulateSonataPipeline()" class="btn-white px-4 py-2 text-xs">Run Live Pipeline Simulation</button>
-          <a href="https://microsoft-setup-form1.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-ghost-dark px-4 py-2 text-xs">Open Live App ↗</a>
+          <a href="https://github.com/whodakingofhell/MarkChesterSantosSoftwareDeveloperAutomationEngineer1" target="_blank" rel="noopener noreferrer" class="btn-ghost-dark px-4 py-2 text-xs">View GitHub Repo ↗</a>
         </div>
       </div>
       <div id="sonata-sim-log" class="lg:col-span-6 p-4 rounded-xl bg-black/60 border border-white/10 font-mono-code text-[11px] text-[#d1d5db] space-y-1.5 min-h-[175px]">
@@ -1521,15 +1521,11 @@ async function runReachReader() {
       out.innerHTML = `<div class="text-[#b91c1c] font-medium">Blocked or unreadable: ${escapeHtml(data.error || "Unavailable")}</div>`;
       return;
     }
-    const slopBadge = data.slopHits.length === 0
-      ? `<span class="px-2 py-0.5 rounded-full bg-[#e6f4ea] text-[#137333] font-semibold">0 AI Slop</span>`
-      : `<span class="px-2 py-0.5 rounded-full bg-[#fef2f2] text-[#b91c1c] font-semibold">${data.slopHits.length} AI Slop (${escapeHtml(data.slopHits.join(", "))})</span>`;
     out.innerHTML = `
       <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#dcdfe6]">
         <strong class="font-display text-sm text-[#111215]">${escapeHtml(data.title)}</strong>
         <div class="flex flex-wrap items-center gap-2 font-mono-code text-[11px]">
           <span>${data.wordCount} words • ${data.readMinutes} min read</span>
-          ${slopBadge}
         </div>
       </div>
       <pre class="whitespace-pre-wrap font-sans text-xs text-[#2b303a] leading-relaxed max-h-[280px] overflow-y-auto thin-scroll">${escapeHtml(data.excerpt)}</pre>`;
