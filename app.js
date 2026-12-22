@@ -971,7 +971,7 @@ const SITE_TOUR_STEPS = [
   },
   {
     selector: "#work",
-    title: "All 12 Useful GitHub Projects",
+    title: "All 11 Useful GitHub Projects",
     body: "Browse every shipped app and open-source repository from Mark's GitHub — filter by Live Web Apps, AI & Python Tools, or Ops & Backend."
   },
   {
