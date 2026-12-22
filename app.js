@@ -71,11 +71,10 @@ const CASE_STUDIES = {
     badge: "AI Operating System & Python Skills",
     title: "PAIOS, AI Engineering OS & 14-Stage Pipeline",
     challenge: "Running multi-tool AI engineering and research manually created fragmented docs and high API bills.",
-    solution: "Built PAIOS (TypeScript), system-intel-scanner (Python), youtube-transcript-pro (5-layer fallback), dashboard-extras, and a 14-stage n8n + Python workflow designed at $0/month.",
+    solution: "Built PAIOS (TypeScript), system-intel-scanner (Python), dashboard-extras, and a 14-stage n8n + Python workflow designed at $0/month.",
     metrics: [
       "12 public GitHub repositories spanning TypeScript, Python, Java, and PowerShell",
-      "$0/month free-tier orchestration across Gemini, Supabase, Vercel, and GitHub Actions",
-      "5-layer YouTube transcript fallback chain for reliable research ingestion"
+      "$0/month free-tier orchestration across Gemini, Supabase, Vercel, and GitHub Actions"
     ],
     stack: ["TypeScript", "Python", "n8n", "PowerShell", "Obsidian", "REST APIs"],
     github: "https://github.com/whodakingofhell/PAIOS",
@@ -115,7 +114,7 @@ const WAVE_TOOLS = [
   { name: "BGround WASM / ONNX", abbr: "BG", desc: "Browser-local 0-credit background removal, studio shadows, and 1–30s social reel exports." },
   { name: "Next.js 15 / 16", abbr: "NX", desc: "App Router, Server Components, and Serverless APIs powering BGround, Skyland, and Sonata." },
   { name: "TypeScript", abbr: "TS", desc: "Strict type safety paired with Zod schema validation across frontend and API boundaries." },
-  { name: "Python", abbr: "PY", desc: "Powers system-intel-scanner, youtube-transcript-pro, dashboard-extras, and SHA-256 asset tools." },
+  { name: "Python", abbr: "PY", desc: "Powers system-intel-scanner, dashboard-extras, and SHA-256 asset tools." },
   { name: "Technical Support", abbr: "TSR", desc: "Enterprise phone/chat/email escalations for Walmart US (IBEX Global) and IGT Solutions." },
   { name: "n8n Automation", abbr: "N8", desc: "14-stage workflows connecting webhooks, LLMs, voice synthesis, and YouTube APIs." },
   { name: "Supabase & Postgres", abbr: "PG", desc: "13+ Prisma models, Row-Level Security (RLS), audit tables, and rate-limited endpoints." },
@@ -161,7 +160,6 @@ const PORTFOLIO_DEFAULT_DATASET = {
     { System: "AI Appointment API", Domain: "Ops & Backend", "Primary Stack": "Node.js + Supabase RLS", "Engineering Score": 92, "Key Metric": "3 endpoints / 5 req/hr", Status: "Live on Vercel" },
     { System: "PAIOS", Domain: "AI & Python", "Primary Stack": "TypeScript + n8n", "Engineering Score": 95, "Key Metric": "Personal AI OS", Status: "GitHub Public" },
     { System: "system-intel-scanner", Domain: "AI & Python", "Primary Stack": "Python CLI", "Engineering Score": 92, "Key Metric": "GitHub + SO + YT intel", Status: "GitHub Public" },
-    { System: "youtube-transcript-pro", Domain: "AI & Python", "Primary Stack": "Python 5-Layer", "Engineering Score": 91, "Key Metric": "5-layer caption fallback", Status: "GitHub Public" },
     { System: "dashboard-extras", Domain: "AI & Python", "Primary Stack": "Python Voice API", "Engineering Score": 90, "Key Metric": "Monitor & voice backend", Status: "GitHub Public" },
     { System: "hermes-restore-point", Domain: "Ops & Backend", "Primary Stack": "PowerShell", "Engineering Score": 89, "Key Metric": "Snapshot & rollback", Status: "GitHub Public" },
     { System: "critical-skill-evaluator", Domain: "AI & Python", "Primary Stack": "QA + SHA-256", "Engineering Score": 90, "Key Metric": "Error-driven skill QA", Status: "GitHub Public" },
@@ -612,13 +610,12 @@ function renderIntelPreview(stage) {
       <div class="lg:col-span-5 space-y-3">
         <span class="text-xs font-mono-code text-[#fbbf24]">github.com/whodakingofhell • 12 Public Repositories</span>
         <h3 class="font-display font-bold text-xl text-white">Python &amp; TypeScript Agentic Tooling</h3>
-        <p class="text-xs text-[#9aa0ad] leading-relaxed">Open-source utilities shipped alongside Mark's web apps: unified intel scanning, 5-layer YouTube transcript extraction, PowerShell restore snapshots, and PAIOS.</p>
+        <p class="text-xs text-[#9aa0ad] leading-relaxed">Open-source utilities shipped alongside Mark's web apps: unified intel scanning, PowerShell restore snapshots, and PAIOS.</p>
         <a href="https://github.com/whodakingofhell?tab=repositories" target="_blank" rel="noopener noreferrer" class="btn-white px-4 py-2 text-xs">Browse All 12 Repos ↗</a>
       </div>
       <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
         <a href="https://github.com/whodakingofhell/PAIOS" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10"><div class="font-mono-code text-white font-semibold">PAIOS (TypeScript) ↗</div><div class="text-[#9aa0ad] mt-1">Personal AI Operating System governance &amp; prompts</div></a>
         <a href="https://github.com/whodakingofhell/system-intel-scanner" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10"><div class="font-mono-code text-white font-semibold">system-intel-scanner (Python) ↗</div><div class="text-[#9aa0ad] mt-1">GitHub, StackOverflow &amp; YouTube unified scanner</div></a>
-        <a href="https://github.com/whodakingofhell/youtube-transcript-pro" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10"><div class="font-mono-code text-white font-semibold">youtube-transcript-pro (Python) ↗</div><div class="text-[#9aa0ad] mt-1">Resilient 5-layer fallback transcript extractor</div></a>
         <a href="https://github.com/whodakingofhell/dashboard-extras" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10"><div class="font-mono-code text-white font-semibold">dashboard-extras (Python) ↗</div><div class="text-[#9aa0ad] mt-1">Monitoring &amp; voice control backend endpoints</div></a>
       </div>
     </div>
@@ -1214,7 +1211,7 @@ function runLocalMaeFallback(message) {
     return "You can reach Mark at chesrakzxc@gmail.com, +63 995-814-0991, or on GitHub at github.com/whodakingofhell.";
   }
   if (/(bground|project|demo|github|skyland|sonata|paios|scanner|inventory|transcript)/.test(q)) {
-    return "Mark has 12 useful projects listed under Projects — including BGround, Philippine Skyland, Sonata, PAIOS, system-intel-scanner, youtube-transcript-pro, and his Java 17 POS.";
+    return "Mark has 11 useful projects listed under Projects — including BGround, Philippine Skyland, Sonata, PAIOS, system-intel-scanner, and his Java 17 POS.";
   }
   if (/(security|pentest|csp|ssrf|hsts|checker|audit)/.test(q)) {
     return "Try the Website Checker section to audit any public URL live. This site enforces HSTS, strict CSP, anti-clickjacking, and SSRF protection.";
