@@ -7,7 +7,7 @@
     "dev": "vercel dev",
     "build": "echo 'Static site — no build step required'",
     "start": "vercel dev",
-    "lint": "eslint app.js pdf-export.js tests/",
+    "lint": "eslint app.js tests/",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage"

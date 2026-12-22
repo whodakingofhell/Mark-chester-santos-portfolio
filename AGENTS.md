@@ -32,7 +32,6 @@ Any AI agent working on this repository should read this file first.
 ### 4. Code Cleanliness (was 30/100 → target 70+/100)
 - Added `.eslintrc.json` with JavaScript best practices
 - `app.js` is 2651 LOC god file — recommended to split into modules:
-  - `pdf-export.js` — already extracted
   - Consider extracting: dashboard logic, site checker, GitHub reader, theme manager
 - ESLint runs in CI
 
@@ -90,7 +89,6 @@ See `shared/SECURITY-AUDIT-007.md` for full audit checklist.
 app.js              # 2651 LOC god file — SPLIT RECOMMENDED
 index.html          # Main HTML entry point
 styles.css          # Stylesheet
-pdf-export.js       # PDF resume export (extracted from app.js)
 vercel.json         # Vercel deployment config
 robots.txt          # SEO robots file
 sitemap.xml         # SEO sitemap

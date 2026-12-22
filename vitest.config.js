@@ -7,7 +7,7 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       reporter: ['text', 'lcov'],
-      include: ['app.js', 'pdf-export.js'],
+      include: ['app.js'],
       thresholds: {
         lines: 60,
         functions: 60,
