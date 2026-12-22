@@ -9,7 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ### Added
 - `package.json` with test and lint scripts (previously missing)
 - CI/CD pipeline with GitHub Actions
-- Vitest test suite for app.js and pdf-export.js
+- Vitest test suite for app.js
 - ESLint configuration
 - `.env.example` template
 - CONTRIBUTING.md and CHANGELOG.md

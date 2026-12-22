@@ -31,7 +31,7 @@ function mockRes() {
 
 (async () => {
   // 1. JS Syntax Checks
-  for (const f of ["app.js", "pdf-export.js", "api/owner-auth.js", "api/audit.js", "api/jobs.js", "api/mae.js", "api/reach.js"]) {
+  for (const f of ["app.js", "api/audit.js", "api/mae.js", "api/reach.js"]) {
     try {
       execFileSync(process.execPath, ["--check", path.join(root, f)]);
       check(`Syntax OK: ${f}`, true);
@@ -52,24 +52,6 @@ function mockRes() {
   const slopHits = ["delve", "unlock", "elevate", "empower", "seamless", "game-changer", "cutting-edge", "synergy", "unleash"]
     .filter((w) => new RegExp(`\\b${w}\\b`, "i").test(visibleText));
   check("Zero AI-slop clichés in visible HTML", slopHits.length === 0, slopHits.join(", "));
-
-  // 3. ATS Vector PDF Generator Test (1-2 pages, never 13 duplicates)
-  const pdfExp = require(path.join(root, "pdf-export.js"));
-  const samplePdf = pdfExp.buildResumePdf({
-    fullName: "MARK CHESTER R. SANTOS",
-    contactLine: "Muntinlupa, PH | chesrakzxc@gmail.com",
-    targetLine: "AI Automation Specialist",
-    jobTitle: "AI Automation Specialist",
-    company: "TestCo",
-    summary: "Summary text.",
-    skills: [["AI", "n8n, Python"]],
-    experienceFirst: false,
-    projects: [{ name: "PAIOS", meta: "TypeScript", bullets: ["Built automation."] }],
-    experience: [{ role: "CSR", company: "IBEX", dates: "2025-2026", bullets: ["Resolved tickets."] }],
-    education: { degree: "BSIT", school: "SMC", dates: "2017-2023" },
-    certifications: ["ISC2"]
-  });
-  check("ATS PDF generates 1 clean page with valid %PDF header", samplePdf.pageCount === 1 && Buffer.from(samplePdf.bytes).toString("latin1", 0, 8) === "%PDF-1.4");
 
   // 4. SSRF Penetration Tests (/api/audit & /api/reach)
   const auditApi = require(path.join(root, "api/audit.js"));

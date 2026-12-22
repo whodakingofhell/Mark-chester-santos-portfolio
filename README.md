@@ -28,4 +28,4 @@ C:\Users\chesr\.gemini\antigravity\scratch\mark-chester-portfolio
    - Added an **Employer Role Lens Switcher** (`⚡ Hybrid: Tech VA + AI Builder`, `🎧 Executive & Technical VA / Ops`, `💻 AI Automation & Full-Stack Dev`).
    - Added the **60-Second Video Introduction & Interactive Pitch Section** (`#video-intro`) + teleprompter script in [`VIDEO_INTRO_SCRIPT.md`](./VIDEO_INTRO_SCRIPT.md).
    - Added a **"What I Can Take Off Your Plate in Week 1"** deliverables grid + **Live World Shift Clock** (Manila, New York, London, Sydney).
-   - Integrated **[`Panniantong/Agent-Reach`](https://github.com/Panniantong/Agent-Reach)** zero-API-fee research workflows into the Architecture Console and included your personal job-hunting guide in [`REMOTE_JOB_PLAYBOOK_AGENT_REACH.md`](./REMOTE_JOB_PLAYBOOK_AGENT_REACH.md).
+   - Integrated **[`Panniantong/Agent-Reach`](https://github.com/Panniantong/Agent-Reach)** zero-API-fee research workflows into the Architecture Console.
