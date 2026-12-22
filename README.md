@@ -29,3 +29,7 @@ C:\Users\chesr\.gemini\antigravity\scratch\mark-chester-portfolio
    - Added the **60-Second Video Introduction & Interactive Pitch Section** (`#video-intro`) + teleprompter script in [`VIDEO_INTRO_SCRIPT.md`](./VIDEO_INTRO_SCRIPT.md).
    - Added a **"What I Can Take Off Your Plate in Week 1"** deliverables grid + **Live World Shift Clock** (Manila, New York, London, Sydney).
    - Integrated **[`Panniantong/Agent-Reach`](https://github.com/Panniantong/Agent-Reach)** zero-API-fee research workflows into the Architecture Console.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
