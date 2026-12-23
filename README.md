@@ -33,3 +33,5 @@ C:\Users\chesr\.gemini\antigravity\scratch\mark-chester-portfolio
 ## License
 
 This project is licensed under the [MIT License](LICENSE).
+
+The MIT License does not cover my resume, cover letter, photos and videos of me, or other personal content. Those are © Mark Chester Santos, all rights reserved.
